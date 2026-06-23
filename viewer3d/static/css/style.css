@@ -1,0 +1,433 @@
+/* ==========================================================================
+   3D Product Viewer — "Studio Turntable" theme
+   Palette: #1C1B1A (charcoal bg), #F5F1E8 (warm paper), #E8A23D (amber/studio
+   light accent), #3D3A35 (panel), #8B8780 (muted text)
+   Type: "Space Grotesk" (display) + "IBM Plex Mono" (utility/data)
+   ========================================================================== */
+
+:root {
+  --bg: #1c1b1a;
+  --panel: #262422;
+  --panel-edge: #3d3a35;
+  --paper: #f5f1e8;
+  --amber: #e8a23d;
+  --amber-dim: #6b4f24;
+  --muted: #8b8780;
+  --danger: #d6664f;
+  --radius: 2px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--paper);
+  font-family: "IBM Plex Mono", "Courier New", monospace;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------------- Header ---------------- */
+
+.site-header {
+  padding: 28px 32px 20px;
+  border-bottom: 1px solid var(--panel-edge);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.site-header .brand {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--paper);
+}
+
+.site-header .brand span {
+  color: var(--amber);
+}
+
+.site-header .tagline {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---------------- Layout ---------------- */
+
+.main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  padding: 32px;
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+@media (min-width: 880px) {
+  .main {
+    grid-template-columns: 380px 1fr;
+  }
+}
+
+/* ---------------- Upload panel / Turntable ---------------- */
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+.panel h2 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin: 0 0 18px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.panel h2::before {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: var(--amber);
+  display: inline-block;
+}
+
+/* Turntable drop zone — the signature element */
+.turntable {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border: 1px dashed var(--panel-edge);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: radial-gradient(circle at 50% 60%, rgba(232,162,61,0.06), transparent 65%);
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.turntable:hover,
+.turntable.dragover {
+  border-color: var(--amber);
+}
+
+.turntable .disc {
+  position: absolute;
+  width: 78%;
+  height: 78%;
+  border-radius: 50%;
+  border: 1px solid var(--panel-edge);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.turntable .disc::before,
+.turntable .disc::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid var(--panel-edge);
+}
+
+.turntable .disc::before {
+  width: 60%;
+  height: 60%;
+}
+
+.turntable .disc::after {
+  width: 38%;
+  height: 38%;
+}
+
+.turntable .disc-marker {
+  position: absolute;
+  top: 11%;
+  left: 50%;
+  width: 2px;
+  height: 10px;
+  background: var(--amber);
+  transform: translateX(-50%);
+}
+
+.turntable.spinning .disc {
+  animation: spin 2.4s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.turntable-label {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  padding: 0 20px;
+}
+
+.turntable-label strong {
+  display: block;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 16px;
+  color: var(--paper);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.turntable img.preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 14%;
+  z-index: 1;
+}
+
+#fileInput {
+  display: none;
+}
+
+/* ---------------- Form controls ---------------- */
+
+.field {
+  margin-top: 16px;
+}
+
+.field label {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.field input[type="text"] {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--panel-edge);
+  border-radius: var(--radius);
+  color: var(--paper);
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.field input[type="text"]:focus,
+.btn:focus-visible,
+.turntable:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.btn {
+  margin-top: 20px;
+  width: 100%;
+  background: var(--amber);
+  color: #1c1b1a;
+  border: none;
+  border-radius: var(--radius);
+  padding: 13px 16px;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: filter 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.hint {
+  margin-top: 12px;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ---------------- Result / viewer panel ---------------- */
+
+.viewer-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.viewer-stage {
+  flex: 1;
+  min-height: 420px;
+  border: 1px solid var(--panel-edge);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(var(--panel-edge) 1px, transparent 1px) 0 0 / 100% 24px,
+    linear-gradient(90deg, var(--panel-edge) 1px, transparent 1px) 0 0 / 24px 100%,
+    var(--panel);
+  background-size: 100% 24px, 24px 100%;
+  background-color: var(--panel);
+  opacity: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.viewer-stage model-viewer {
+  width: 100%;
+  height: 100%;
+  --poster-color: transparent;
+}
+
+.viewer-empty {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  max-width: 280px;
+  line-height: 1.8;
+}
+
+.viewer-empty .glyph {
+  font-size: 28px;
+  color: var(--amber);
+  display: block;
+  margin-bottom: 10px;
+}
+
+/* ---------------- Status bar ---------------- */
+
+.status-bar {
+  margin-top: 16px;
+  padding: 14px 16px;
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 12px;
+  flex-wrap: wrap;
+}
+
+.status-bar .status-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+  flex-shrink: 0;
+}
+
+.status-dot.pending,
+.status-dot.processing {
+  background: var(--amber);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.status-dot.done {
+  background: #7fb37a;
+  animation: none;
+}
+
+.status-dot.failed {
+  background: var(--danger);
+  animation: none;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.status-bar .downloads {
+  display: flex;
+  gap: 10px;
+}
+
+.status-bar .downloads a {
+  color: var(--amber);
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid var(--amber-dim);
+  padding: 6px 12px;
+  border-radius: var(--radius);
+  transition: background 0.15s ease;
+}
+
+.status-bar .downloads a:hover {
+  background: rgba(232, 162, 61, 0.12);
+}
+
+.error-text {
+  color: var(--danger);
+  font-size: 11px;
+  margin-top: 8px;
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+/* ---------------- Footer ---------------- */
+
+.site-footer {
+  padding: 20px 32px;
+  border-top: 1px solid var(--panel-edge);
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .turntable.spinning .disc,
+  .status-dot.pending,
+  .status-dot.processing {
+    animation: none;
+  }
+}

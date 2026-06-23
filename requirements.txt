@@ -1,0 +1,44 @@
+# ===========================================
+# 3D Product Viewer from Photos - Requirements
+# Django backend, CPU-only (no NVIDIA GPU needed)
+# Windows-friendly, no Node.js required
+# ===========================================
+
+# --- Core Django stack ---
+Django==4.2.11
+djangorestframework==3.14.0
+django-cors-headers==4.3.1
+python-decouple==3.8
+Pillow==10.2.0
+
+# --- Background processing (no Celery needed for single-user;
+#     using threading by default. Uncomment below for Celery+Redis) ---
+# celery==5.3.6
+# redis==5.0.1
+# django-celery-results==2.5.1
+
+# --- 3D Reconstruction (TripoSR - CPU compatible) ---
+torch==2.2.1
+torchvision==0.17.1
+numpy==1.26.4
+einops==0.7.0
+omegaconf==2.3.0
+trimesh==4.2.0
+rembg==2.0.56
+onnxruntime==1.17.1
+huggingface-hub==0.21.4
+transformers==4.38.2
+
+# --- 3D mesh export / processing ---
+pymeshlab==2023.12.post1  ; platform_system != "Darwin"
+pygltflib==1.16.1
+
+# --- RAG components (for product description generation - optional module) ---
+langchain==0.1.13
+langchain-community==0.0.29
+chromadb==0.4.24
+sentence-transformers==2.5.1
+
+# --- Utilities ---
+tqdm==4.66.2
+requests==2.31.0

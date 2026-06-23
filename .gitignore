@@ -1,0 +1,23 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Django
+db.sqlite3
+*.log
+
+# Media (uploaded photos + generated 3D files)
+media/uploads/
+media/models/
+
+# AI model weights (huge files, auto-downloaded on first run)
+ai_engine/model_cache/
+
+# TripoSR cloned repo (not needed, we only need tsr/ folder)
+TripoSR/
+
+# OS
+.DS_Store
+Thumbs.db

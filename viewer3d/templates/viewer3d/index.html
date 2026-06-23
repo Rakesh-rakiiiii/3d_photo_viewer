@@ -1,0 +1,88 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Turntable — 3D Product Viewer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+
+  <!-- model-viewer web component via CDN — no Node/npm build step required -->
+  <script type="module" src="https://unpkg.com/@google/model-viewer@3.4.0/dist/model-viewer.min.js"></script>
+</head>
+<body>
+  <div class="page">
+
+    <header class="site-header">
+      <div>
+        <div class="brand">turn<span>table</span></div>
+        <div class="tagline">photo in &rarr; 3d model out</div>
+      </div>
+      <div class="tagline">CPU reconstruction &middot; TripoSR</div>
+    </header>
+
+    <main class="main">
+
+      <section class="panel">
+        <h2>01 — Upload product photo</h2>
+
+        <div class="turntable" id="turntable" tabindex="0" role="button" aria-label="Upload a product photo">
+          <div class="disc">
+            <div class="disc-marker"></div>
+          </div>
+          <div class="turntable-label">
+            <strong>Drop or click to upload</strong>
+            JPG / PNG &middot; plain background works best
+          </div>
+        </div>
+
+        <input type="file" id="fileInput" accept="image/png, image/jpeg" />
+
+        <div class="field">
+          <label for="titleInput">Label (optional)</label>
+          <input type="text" id="titleInput" placeholder="e.g. ceramic mug, sneaker, lamp" />
+        </div>
+
+        <button class="btn" id="generateBtn" disabled>Generate 3D model</button>
+
+        <p class="hint">
+          Reconstruction runs locally on CPU via TripoSR. A single product,
+          centered, with reasonable lighting gives the best results.
+          First run downloads model weights and may take longer.
+        </p>
+      </section>
+
+      <section class="viewer-panel">
+        <div class="viewer-stage" id="viewerStage">
+          <div class="viewer-empty" id="viewerEmpty">
+            <span class="glyph">&#9676;</span>
+            Your 3D model will appear here.<br />
+            Drag to rotate, scroll to zoom once generated.
+          </div>
+        </div>
+
+        <div class="status-bar" id="statusBar" style="display:none;">
+          <div class="status-label">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">&mdash;</span>
+          </div>
+          <div class="downloads" id="downloads"></div>
+        </div>
+        <div class="error-text" id="errorText" style="display:none;"></div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      Django + TripoSR &middot; runs fully offline after model weights are cached &middot; no GPU required
+    </footer>
+
+  </div>
+
+  <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>
